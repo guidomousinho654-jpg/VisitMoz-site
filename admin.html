@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Painel administrativo VisitMoz">
+  <title>Administração — VisitMoz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main id="login-view" class="login-shell">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="brand" href="index.html"><span class="brand-mark">V</span><span>visit<span class="brand-accent">moz</span></span></a>
+      <p class="eyebrow">ÁREA RESTRITA</p>
+      <h1 id="login-title">Bem-vindo de volta.</h1>
+      <p class="muted">Entre com a conta de administrador autorizada para gerir o VisitMoz.</p>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required value="guidomousinho654@gmail.com">
+        <label for="password">Palavra-passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button primary full" type="submit">Entrar no painel <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+      <a class="back-link" href="index.html">← Voltar ao portal público</a>
+    </section>
+  </main>
+
+  <div id="admin-app" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="index.html"><span class="brand-mark">V</span><span>visit<span class="brand-accent">moz</span></span></a>
+      <p class="side-label">GESTÃO DO PORTAL</p>
+      <nav class="side-nav" aria-label="Navegação administrativa">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Visão geral</button>
+        <button class="nav-item" data-view="destinations"><span>⌖</span> Destinos</button>
+        <button class="nav-item" data-view="stays"><span>⌂</span> Hotéis e alojamentos</button>
+        <button class="nav-item" data-view="partners"><span>♧</span> Empresas e guias</button>
+        <button class="nav-item" data-view="ads"><span>▤</span> Anúncios e patrocinadores</button>
+        <button class="nav-item" data-view="content"><span>▧</span> Fotografias e conteúdos</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Configurações</button>
+      </nav>
+      <div class="sidebar-bottom"><a href="index.html">↗ Ver portal público</a><button id="signout-button" class="signout">⇥ Terminar sessão</button></div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar"><button id="sidebar-toggle" class="icon-button mobile-only" aria-label="Abrir menu">☰</button><div class="breadcrumb">VisitMoz <span>/</span> <strong id="top-title">Visão geral</strong></div><div class="account-chip"><span class="avatar">V</span><span><strong>Administrador</strong><small id="account-email">—</small></span></div></header>
+      <main class="page-content">
+        <section id="view-overview" class="view active">
+          <div class="page-heading"><div><p class="eyebrow">CENTRO DE COMANDO</p><h1>Visão geral</h1><p class="muted">Acompanhe o conteúdo e as oportunidades comerciais do VisitMoz.</p></div><button class="button primary" data-create="destination">＋ Novo conteúdo</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon green">⌖</span><p>Destinos publicados</p><strong id="stat-destinations">—</strong><small>Conteúdo turístico</small></article>
+            <article class="stat-card"><span class="stat-icon coral">⌂</span><p>Alojamentos</p><strong id="stat-stays">—</strong><small>Hotéis e estadias</small></article>
+            <article class="stat-card"><span class="stat-icon gold">▤</span><p>Anúncios ativos</p><strong id="stat-ads">—</strong><small>Campanhas em período</small></article>
+            <article class="stat-card"><span class="stat-icon blue">♧</span><p>Parceiros e guias</p><strong id="stat-partners">—</strong><small>Empresas registadas</small></article>
+          </div>
+          <div class="content-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">ACTIVIDADE</p><h2>Conteúdos recentes</h2></div><button class="text-button" data-goto="content">Ver todos →</button></div><div id="recent-list" class="recent-list"><div class="empty-state">A carregar dados…</div></div></article>
+            <article class="panel opportunity-panel"><span class="opportunity-icon">✳</span><p class="eyebrow">OPORTUNIDADES COMERCIAIS</p><h2>Faça crescer a presença dos parceiros.</h2><p class="muted">Crie campanhas patrocinadas, defina períodos e acompanhe anúncios activos ou expirados.</p><button class="button dark" data-create="ad">Criar anúncio patrocinado <span>↗</span></button></article></div>
+        </section>
+
+        <section id="view-records" class="view">
+          <div class="page-heading"><div><p class="eyebrow" id="section-eyebrow">GESTÃO DE CONTEÚDO</p><h1 id="section-title">Destinos</h1><p class="muted" id="section-description">Organize os conteúdos do portal.</p></div><button class="button primary" id="add-record">＋ Adicionar</button></div>
+          <div class="panel table-panel"><div class="table-toolbar"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Pesquisar por nome ou local…"></label><select id="status-filter" aria-label="Filtrar por estado"><option value="all">Todos os estados</option><option value="published">Publicado</option><option value="draft">Rascunho</option><option value="active">Activo</option><option value="expired">Expirado</option></select></div><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Categoria</th><th>Localização</th><th>Estado</th><th>Período</th><th><span class="sr-only">Acções</span></th></tr></thead><tbody id="records-body"></tbody></table><div id="records-empty" class="empty-state" hidden>Sem registos nesta secção. Adicione o primeiro conteúdo.</div></div></div>
+        </section>
+
+        <section id="view-settings" class="view">
+          <div class="page-heading"><div><p class="eyebrow">PREFERÊNCIAS</p><h1>Configurações</h1><p class="muted">Idiomas e conta de administrador.</p></div></div>
+          <div class="settings-grid"><article class="panel settings-card"><p class="eyebrow">IDIOMAS DO PORTAL</p><h2>Idiomas disponíveis</h2><p class="muted">Escolha os idiomas que podem ser usados no conteúdo público.</p><form id="languages-form"><label class="check-row"><input type="checkbox" name="language" value="pt" checked> Português</label><label class="check-row"><input type="checkbox" name="language" value="en"> English</label><button class="button primary" type="submit">Guardar idiomas</button><p class="form-message" id="settings-message" role="status"></p></form></article>
+          <article class="panel settings-card"><p class="eyebrow">CONTA</p><h2>Administrador</h2><p class="muted">Acesso exclusivo à conta autenticada e autorizada pelo Supabase.</p><div class="account-detail"><span>Email autorizado</span><strong>guidomousinho654@gmail.com</strong></div><div class="account-detail"><span>Sessão</span><strong id="session-state">Protegida pelo Supabase Auth</strong></div><p class="security-note">A palavra-passe nunca é guardada neste site. Utilize a recuperação de palavra-passe do Supabase Auth se precisar de redefini-la.</p></article></div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <dialog id="record-dialog" class="record-dialog"><form id="record-form" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">GESTÃO DE CONTEÚDO</p><h2 id="dialog-title">Adicionar conteúdo</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Fechar">×</button></div><input type="hidden" id="record-id"><input type="hidden" id="record-kind">
+    <div class="form-grid"><label class="span-2">Nome / título<input id="record-title" maxlength="140" required></label><label>Categoria<select id="record-category" required></select></label><label>Estado<select id="record-status"><option value="published">Publicado</option><option value="draft">Rascunho</option><option value="active">Activo</option><option value="expired">Expirado</option></select></label><label class="span-2">Localização<input id="record-location" maxlength="120" placeholder="Ex.: Ilha de Moçambique, Nampula"></label><label class="span-2">Descrição<textarea id="record-description" rows="3" maxlength="2000"></textarea></label><label class="span-2">URL da fotografia<input id="record-image" type="url" placeholder="https://…"></label><label>Início da publicidade<input id="record-start" type="date"></label><label>Fim da publicidade<input id="record-end" type="date"></label><label class="check-row span-2"><input id="record-featured" type="checkbox"> Destaque patrocinado</label></div><p id="dialog-message" class="form-message" role="status"></p><div class="dialog-actions"><button class="button secondary" type="button" id="cancel-dialog">Cancelar</button><button class="button primary" type="submit" id="save-record">Guardar</button></div>
+  </form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
