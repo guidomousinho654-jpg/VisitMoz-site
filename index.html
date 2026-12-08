@@ -10,19 +10,19 @@
   <style>
     :root {
       --green: #176b45;
-      --green-dark: #;
+      --green-dark: #103f2d;
+      --gold: #f3c95b;
+      --cream: #f7f4ea;
+      --white: #ffffff;
+      --ink: #17352a;
       --muted: #64746d;
       --shadow: 0 12px 32px rgba(16, 76, 52, .12);
       --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -32,9 +32,7 @@
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
     .topbar {
       position: sticky;
@@ -91,9 +89,7 @@
     }
 
     .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--gold);
-    }
+    .nav-links a:focus-visible { color: var(--gold); }
 
     .language-button {
       border: 2px solid var(--gold);
@@ -120,9 +116,8 @@
       color: var(--white);
       background:
         linear-gradient(90deg, rgba(10, 52, 39, .82), rgba(10, 52, 39, .2)),
-        url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w width: min(1120px, 92%);
-      margin: auto;
-      padding: 75px 0;
+        url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      padding: 75px max(4%, calc((100% - 1120px) / 2));
     }
 
     .eyebrow {
@@ -156,7 +151,9 @@
       border: 0;
       border-radius: 999px;
       padding: 13px 22px;
-     : 800;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
       transition: transform .2s ease, box-shadow .2s ease;
@@ -212,9 +209,7 @@
       background: #d6e5dc;
     }
 
-    .card-content {
-      padding: 20px;
-    }
+    .card-content { padding: 20px; }
 
     .card h3 {
       margin: 0 0 8px;
@@ -226,7 +221,88 @@
       margin: 0;
       color: var(--muted);
     }
-      
+
+    .culture {
+      background: #eaf3ed;
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .culture-item {
+      border-radius: var(--radius);
+      padding: 24px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .culture-item .icon {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--green-dark);
+      font-size: 1.25rem;
+    }
+
+    .culture-item h3 {
+      margin: 14px 0 8px;
+      color: var(--green-dark);
+    }
+
+    .culture-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-radius: var(--radius);
+      padding: 32px;
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .contact-box h2 { margin: 0 0 8px; }
+    .contact-box p { margin: 0; }
+
+    footer {
+      padding: 28px 4%;
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 800px) {
+      .nav { min-height: 64px; }
+      .nav-links { gap: 10px; }
+      .nav-links a:not([href="#contato"]):not([href="#destinos"]):not([href="#cultura"]):not([href="#inicio"]) { display: none; }
+      .destinations,
+      .culture-grid { grid-template-columns: 1fr; }
+      .hero { min-height: 480px; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links a { display: none; }
+      .hero { padding: 48px 4%; }
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="#inicio">
       <span class="brand-mark" aria-hidden="true">V</span>
       <span>VisitMoz</span>
     </a>
@@ -279,7 +355,7 @@
           data-alt-pt="Praia tropical em Moçambique"
           data-alt-en="Tropical beach in Mozambique">
         <div class="card-content">
-          <h3>Ilha de Moçambique</h3>
+          <h3 data-pt="Ilha de Moçambique" data-en="Mozambique Island">Ilha de Moçambique</h3>
           <p data-pt="História, arquitetura colonial e vistas para o mar numa ilha Património Mundial."
             data-en="History, colonial architecture and ocean views on a UNESCO World Heritage island.">
             História, arquitetura colonial e vistas para o mar numa ilha Património Mundial.
@@ -293,8 +369,8 @@
           data-alt-pt="Praia em Vilankulo"
           data-alt-en="Beach in Vilankulo">
         <div class="card-content">
-          <h3>Vilankulo e Arquipélago de Bazaruto</h3>
-          <p data-pt="Aguas cristalinas, mergulho, dunas e praias ideais para um passeio inesquecível."
+          <h3 data-pt="Vilankulo e Arquipélago de Bazaruto" data-en="Vilankulo and the Bazaruto Archipelago">Vilankulo e Arquipélago de Bazaruto</h3>
+          <p data-pt="Águas cristalinas, mergulho, dunas e praias ideais para um passeio inesquecível."
             data-en="Crystal-clear waters, diving, dunes and beaches for an unforgettable journey.">
             Águas cristalinas, mergulho, dunas e praias ideais para um passeio inesquecível.
           </p>
@@ -307,7 +383,7 @@
           data-alt-pt="Vida selvagem na natureza"
           data-alt-en="Wildlife in nature">
         <div class="card-content">
-          <h3>Parque Nacional de Gorongosa</h3>
+          <h3 data-pt="Parque Nacional de Gorongosa" data-en="Gorongosa National Park">Parque Nacional de Gorongosa</h3>
           <p data-pt="Um dos grandes símbolos da conservação africana, com fauna diversa e paisagens únicas."
             data-en="One of Africa's great conservation symbols, with diverse wildlife and unique landscapes.">
             Um dos grandes símbolos da conservação africana, com fauna diversa e paisagens únicas.
@@ -357,33 +433,34 @@
       </div>
     </div>
   </section>
-    <section class="section" id="contato">
-      <div class="contact-box">
-        <div>
-          <h2 data-pt="Pronto para descobrir Moçambique?"
-            data-en="Ready to discover Mozambique?">
-            Pronto para descobrir Moçambique?
-          </h2>
-          <p data-pt="Planeie a sua próxima aventura com o VisitMoz."
-            data-en="Plan your next adventure with VisitMoz.">
-            Planeie a sua próxima aventura com o VisitMoz.
-          </p>
-        </div>
-        <a class="button" href="mailto: guidomousinho654@gmail.com."
-          data-pt="Entrar em contacto" data-en="Get in touch">
-          Entrar em contacto
-        </a>
-      </div>
-    </section>
-  </main>
 
-  <footer>
-    <p><strong>VisitMoz</strong></p>
-    <p data-pt="Descubra a beleza e a diversidade de Moçambique."
-      data-en="Discover the beauty and diversity of Mozambique.">
-      Descubra a beleza e a diversidade de Moçambique.
-    </p>
-  </footer>
+  <section class="section" id="contato">
+    <div class="contact-box">
+      <div>
+        <h2 data-pt="Pronto para descobrir Moçambique?"
+          data-en="Ready to discover Mozambique?">
+          Pronto para descobrir Moçambique?
+        </h2>
+        <p data-pt="Planeie a sua próxima aventura com o VisitMoz."
+          data-en="Plan your next adventure with VisitMoz.">
+          Planeie a sua próxima aventura com o VisitMoz.
+        </p>
+      </div>
+      <a class="button" href="mailto:guidomousinho654@gmail.com"
+        data-pt="Entrar em contacto" data-en="Get in touch">
+        Entrar em contacto
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>VisitMoz</strong></p>
+  <p data-pt="Descubra a beleza e a diversidade de Moçambique."
+    data-en="Discover the beauty and diversity of Mozambique.">
+    Descubra a beleza e a diversidade de Moçambique.
+  </p>
+</footer>
 
   <script>
     const languageButton = document.getElementById("languageButton");
