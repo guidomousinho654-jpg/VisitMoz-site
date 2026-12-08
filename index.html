@@ -3,493 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#176b45">
-  <meta name="description" content="Descubra destinos, cultura e experiências inesquecíveis em Moçambique com o VisitMoz.">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Planeie a sua viagem por Moçambique: destinos, cultura, natureza e experiências autênticas de norte a sul.">
   <title>VisitMoz — Descubra Moçambique</title>
-
-  <style>
-    :root {
-      --green: #176b45;
-      --green-dark: #103f2d;
-      --gold: #f3c95b;
-      --cream: #f7f4ea;
-      --white: #ffffff;
-      --ink: #17352a;
-      --muted: #64746d;
-      --shadow: 0 12px 32px rgba(16, 76, 52, .12);
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--cream);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--green);
-      color: var(--white);
-      box-shadow: 0 3px 14px rgba(0, 0, 0, .12);
-    }
-
-    .nav {
-      width: min(1120px, 92%);
-      min-height: 72px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--white);
-      font-size: 1.35rem;
-      font-weight: 800;
-      text-decoration: none;
-      letter-spacing: .3px;
-    }
-
-    .brand-mark {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--green-dark);
-      font-size: 1.15rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-links a {
-      color: var(--white);
-      font-size: .95rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible { color: var(--gold); }
-
-    .language-button {
-      border: 2px solid var(--gold);
-      border-radius: 999px;
-      padding: 8px 13px;
-      background: transparent;
-      color: var(--white);
-      font: inherit;
-      font-size: .9rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .language-button:hover,
-    .language-button:focus-visible {
-      background: var(--gold);
-      color: var(--green-dark);
-    }
-
-    .hero {
-      min-height: 540px;
-      display: grid;
-      align-items: center;
-      color: var(--white);
-      background:
-        linear-gradient(90deg, rgba(10, 52, 39, .82), rgba(10, 52, 39, .2)),
-        url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
-      padding: 75px max(4%, calc((100% - 1120px) / 2));
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin: 0 0 14px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: var(--green-dark);
-      font-size: .85rem;
-      font-weight: 800;
-      letter-spacing: .5px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      max-width: 720px;
-      margin: 0;
-      font-size: clamp(2.5rem, 7vw, 5rem);
-      line-height: 1.05;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 22px 0 28px;
-      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
-    }
-
-    .button {
-      display: inline-block;
-      border: 0;
-      border-radius: 999px;
-      padding: 13px 22px;
-      background: var(--gold);
-      color: var(--green-dark);
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
-    }
-
-    .section {
-      width: min(1120px, 92%);
-      margin: auto;
-      padding: 76px 0;
-    }
-
-    .section-heading {
-      max-width: 700px;
-      margin-bottom: 30px;
-    }
-
-    .section-heading h2 {
-      margin: 0 0 10px;
-      color: var(--green-dark);
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      line-height: 1.15;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .destinations {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .card {
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .card img {
-      display: block;
-      width: 100%;
-      height: 215px;
-      object-fit: cover;
-      background: #d6e5dc;
-    }
-
-    .card-content { padding: 20px; }
-
-    .card h3 {
-      margin: 0 0 8px;
-      color: var(--green-dark);
-      font-size: 1.3rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .culture {
-      background: #eaf3ed;
-    }
-
-    .culture-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .culture-item {
-      border-radius: var(--radius);
-      padding: 24px;
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .culture-item .icon {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--green-dark);
-      font-size: 1.25rem;
-    }
-
-    .culture-item h3 {
-      margin: 14px 0 8px;
-      color: var(--green-dark);
-    }
-
-    .culture-item p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    .contact-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      border-radius: var(--radius);
-      padding: 32px;
-      background: var(--green);
-      color: var(--white);
-    }
-
-    .contact-box h2 { margin: 0 0 8px; }
-    .contact-box p { margin: 0; }
-
-    footer {
-      padding: 28px 4%;
-      background: var(--green-dark);
-      color: var(--white);
-      text-align: center;
-    }
-
-    footer p { margin: 4px 0; }
-
-    @media (max-width: 800px) {
-      .nav { min-height: 64px; }
-      .nav-links { gap: 10px; }
-      .nav-links a:not([href="#contato"]):not([href="#destinos"]):not([href="#cultura"]):not([href="#inicio"]) { display: none; }
-      .destinations,
-      .culture-grid { grid-template-columns: 1fr; }
-      .hero { min-height: 480px; }
-      .contact-box { align-items: flex-start; flex-direction: column; }
-    }
-
-    @media (max-width: 560px) {
-      .nav-links a { display: none; }
-      .hero { padding: 48px 4%; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<header class="topbar">
-  <nav class="nav" aria-label="Navegação principal">
-    <a class="brand" href="#inicio">
-      <span class="brand-mark" aria-hidden="true">V</span>
-      <span>VisitMoz</span>
-    </a>
-
-    <div class="nav-links">
-      <a href="#destinos" data-pt="Destinos" data-en="Destinations">Destinos</a>
-      <a href="#cultura" data-pt="Cultura" data-en="Culture">Cultura</a>
-      <a href="#contato" data-pt="Contacto" data-en="Contact">Contacto</a>
-      <button class="language-button" id="languageButton" type="button"
-        aria-label="Change language to English">EN</button>
-    </div>
-  </nav>
-</header>
-
-<main>
-  <section class="hero" id="inicio">
-    <div class="hero-content">
-      <span class="eyebrow" data-pt="Descubra Moçambique"
-        data-en="Discover Mozambique">Descubra Moçambique</span>
-      <h1 data-pt="Praias, culturas e aventuras incríveis"
-        data-en="Amazing beaches, cultures and adventures">
-        Praias, culturas e aventuras incríveis
-      </h1>
-      <p data-pt="Viaje por paisagens extraordinárias e encontre experiências autênticas em todo o país."
-        data-en="Travel through extraordinary landscapes and find authentic experiences throughout the country.">
-        Viaje por paisagens extraordinárias e encontre experiências autênticas em todo o país.
-      </p>
-      <a class="button" href="#destinos"
-        data-pt="Explorar destinos" data-en="Explore destinations">
-        Explorar destinos
-      </a>
-    </div>
-  </section>
-
-  <section class="section" id="destinos">
-    <div class="section-heading">
-      <h2 data-pt="Destinos em destaque" data-en="Featured destinations">
-        Destinos em destaque
-      </h2>
-      <p data-pt="Conheça lugares marcantes, entre o oceano Índico, reservas naturais e cidades históricas."
-        data-en="Discover remarkable places, from the Indian Ocean to nature reserves and historic cities.">
-        Conheça lugares marcantes, entre o oceano Índico, reservas naturais e cidades históricas.
-      </p>
-    </div>
-
-    <div class="destinations">
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=80"
-          alt="Praia tropical em Moçambique"
-          data-alt-pt="Praia tropical em Moçambique"
-          data-alt-en="Tropical beach in Mozambique">
-        <div class="card-content">
-          <h3 data-pt="Ilha de Moçambique" data-en="Mozambique Island">Ilha de Moçambique</h3>
-          <p data-pt="História, arquitetura colonial e vistas para o mar numa ilha Património Mundial."
-            data-en="History, colonial architecture and ocean views on a UNESCO World Heritage island.">
-            História, arquitetura colonial e vistas para o mar numa ilha Património Mundial.
-          </p>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
-          alt="Praia em Vilankulo"
-          data-alt-pt="Praia em Vilankulo"
-          data-alt-en="Beach in Vilankulo">
-        <div class="card-content">
-          <h3 data-pt="Vilankulo e Arquipélago de Bazaruto" data-en="Vilankulo and the Bazaruto Archipelago">Vilankulo e Arquipélago de Bazaruto</h3>
-          <p data-pt="Águas cristalinas, mergulho, dunas e praias ideais para um passeio inesquecível."
-            data-en="Crystal-clear waters, diving, dunes and beaches for an unforgettable journey.">
-            Águas cristalinas, mergulho, dunas e praias ideais para um passeio inesquecível.
-          </p>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80"
-          alt="Vida selvagem na natureza"
-          data-alt-pt="Vida selvagem na natureza"
-          data-alt-en="Wildlife in nature">
-        <div class="card-content">
-          <h3 data-pt="Parque Nacional de Gorongosa" data-en="Gorongosa National Park">Parque Nacional de Gorongosa</h3>
-          <p data-pt="Um dos grandes símbolos da conservação africana, com fauna diversa e paisagens únicas."
-            data-en="One of Africa's great conservation symbols, with diverse wildlife and unique landscapes.">
-            Um dos grandes símbolos da conservação africana, com fauna diversa e paisagens únicas.
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="culture" id="cultura">
-    <div class="section">
-      <div class="section-heading">
-        <h2 data-pt="Cultura viva" data-en="Living culture">Cultura viva</h2>
-        <p data-pt="Descubra tradições que combinam expressões africanas, árabes e portuguesas."
-          data-en="Discover traditions combining African, Arab and Portuguese influences.">
-          Descubra tradições que combinam expressões africanas, árabes e portuguesas.
-        </p>
+  <a class="skip-link" href="#conteudo" data-pt="Saltar para o conteúdo" data-en="Skip to content">Saltar para o conteúdo</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="VisitMoz — início"><span class="brand-mark">V</span><span>visit<span class="brand-accent">moz</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" aria-current="page" data-pt="Início" data-en="Home">Início</a>
+        <a href="destinos.html" data-pt="Destinos" data-en="Destinations">Destinos</a>
+        <a href="cultura.html" data-pt="Cultura" data-en="Culture">Cultura</a>
+        <a href="experiencias.html" data-pt="Experiências" data-en="Experiences">Experiências</a>
+        <a href="contacto.html" data-pt="Planear viagem" data-en="Plan your trip" class="nav-cta">Planear viagem</a>
+        <button class="language-button" type="button" aria-label="Mudar idioma para inglês">EN</button>
       </div>
-
-      <div class="culture-grid">
-        <article class="culture-item">
-          <span class="icon" aria-hidden="true">♪</span>
-          <h3 data-pt="Música" data-en="Music">Música</h3>
-          <p data-pt="Sinta o ritmo do marrabenta, timbila e outros sons de Moçambique."
-            data-en="Feel the rhythm of marrabenta, timbila and other Mozambican sounds.">
-            Sinta o ritmo do marrabenta, timbila e outros sons de Moçambique.
-          </p>
-        </article>
-
-        <article class="culture-item">
-          <span class="icon" aria-hidden="true">🍲</span>
-          <h3 data-pt="Sabores" data-en="Flavours">Sabores</h3>
-          <p data-pt="Prove pratos com coco, frutos do mar, especiarias e muito sabor."
-            data-en="Taste dishes with coconut, seafood, spices and plenty of flavour.">
-            Prove pratos com coco, frutos do mar, especiarias e muito sabor.
-          </p>
-        </article>
-
-        <article class="culture-item">
-          <span class="icon" aria-hidden="true">✦</span>
-          <h3 data-pt="Artesanato" data-en="Handcrafts">Artesanato</h3>
-          <p data-pt="Conheça máscaras, esculturas, tecidos e peças feitas pelas comunidades locais."
-            data-en="Discover masks, sculptures, fabrics and pieces made by local communities.">
-            Conheça máscaras, esculturas, tecidos e peças feitas pelas comunidades locais.
-          </p>
-        </article>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section class="home-hero">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2200&q=85" alt="Paisagem africana ao pôr do sol" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content shell">
+        <p class="eyebrow eyebrow-light" data-pt="Da savana ao Índico" data-en="From savannah to the Indian Ocean">Da savana ao Índico</p>
+        <h1 data-pt="Moçambique<br>fica consigo." data-en="Mozambique<br>stays with you.">Moçambique<br>fica consigo.</h1>
+        <p class="hero-lede" data-pt="Um país de praias sem fim, vida selvagem extraordinária e culturas que recebem de braços abertos." data-en="A country of endless beaches, extraordinary wildlife and cultures that welcome you with open arms.">Um país de praias sem fim, vida selvagem extraordinária e culturas que recebem de braços abertos.</p>
+        <a class="button button-light" href="destinos.html"><span data-pt="Encontre o seu lugar" data-en="Find your place">Encontre o seu lugar</span><span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-  </section>
+      <div class="hero-note"><span class="note-line"></span><span data-pt="África Austral · Costa do Índico" data-en="Southern Africa · Indian Ocean coast">África Austral · Costa do Índico</span></div>
+    </section>
 
-  <section class="section" id="contato">
-    <div class="contact-box">
-      <div>
-        <h2 data-pt="Pronto para descobrir Moçambique?"
-          data-en="Ready to discover Mozambique?">
-          Pronto para descobrir Moçambique?
-        </h2>
-        <p data-pt="Planeie a sua próxima aventura com o VisitMoz."
-          data-en="Plan your next adventure with VisitMoz.">
-          Planeie a sua próxima aventura com o VisitMoz.
-        </p>
+    <section class="intro-section shell section-pad">
+      <div class="intro-label"><span class="eyebrow" data-pt="Bem-vindo a Moçambique" data-en="Welcome to Mozambique">Bem-vindo a Moçambique</span><span class="sun-mark" aria-hidden="true">✳</span></div>
+      <div class="intro-copy"><h2 data-pt="Uma viagem. Mil maneiras de a viver." data-en="One journey. A thousand ways to live it.">Uma viagem. Mil maneiras de a viver.</h2><p data-pt="Da energia de Maputo às ilhas tranquilas do norte, cada região revela um ritmo próprio. Descubra lugares, sabores e histórias para construir uma viagem verdadeiramente sua." data-en="From the energy of Maputo to the quiet islands of the north, every region has its own rhythm. Discover places, flavours and stories to make a journey that is truly yours.">Da energia de Maputo às ilhas tranquilas do norte, cada região revela um ritmo próprio. Descubra lugares, sabores e histórias para construir uma viagem verdadeiramente sua.</p><a class="text-link" href="experiencias.html"><span data-pt="Inspire-se para viajar" data-en="Get inspired to travel">Inspire-se para viajar</span><span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="feature-section section-pad">
+      <div class="shell"><div class="section-top"><div><p class="eyebrow" data-pt="O país em destaque" data-en="The country in focus">O país em destaque</p><h2 data-pt="Três regiões, infinitas descobertas." data-en="Three regions, endless discoveries.">Três regiões, infinitas descobertas.</h2></div><a class="text-link" href="destinos.html"><span data-pt="Explorar destinos" data-en="Explore destinations">Explorar destinos</span><span aria-hidden="true">↗</span></a></div>
+        <div class="region-grid">
+          <a class="region-card region-north" href="destinos.html#norte"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1000&q=80" alt="Praia tropical de águas azuis" loading="lazy"><span class="region-number">01 / 03</span><span class="region-caption"><small data-pt="Ilhas · História · Mergulho" data-en="Islands · History · Diving">Ilhas · História · Mergulho</small><strong data-pt="Norte" data-en="North">Norte</strong><span class="circle-arrow" aria-hidden="true">↗</span></span></a>
+          <a class="region-card region-center" href="destinos.html#centro"><img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=80" alt="Vida selvagem numa reserva natural" loading="lazy"><span class="region-number">02 / 03</span><span class="region-caption"><small data-pt="Natureza · Aventura · Vida selvagem" data-en="Nature · Adventure · Wildlife">Natureza · Aventura · Vida selvagem</small><strong data-pt="Centro" data-en="Centre">Centro</strong><span class="circle-arrow" aria-hidden="true">↗</span></span></a>
+          <a class="region-card region-south" href="destinos.html#sul"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Praia extensa junto ao oceano" loading="lazy"><span class="region-number">03 / 03</span><span class="region-caption"><small data-pt="Cidade · Praias · Gastronomia" data-en="City · Beaches · Food">Cidade · Praias · Gastronomia</small><strong data-pt="Sul" data-en="South">Sul</strong><span class="circle-arrow" aria-hidden="true">↗</span></span></a>
+        </div>
       </div>
-      <a class="button" href="mailto:guidomousinho654@gmail.com"
-        data-pt="Entrar em contacto" data-en="Get in touch">
-        Entrar em contacto
-      </a>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <p><strong>VisitMoz</strong></p>
-  <p data-pt="Descubra a beleza e a diversidade de Moçambique."
-    data-en="Discover the beauty and diversity of Mozambique.">
-    Descubra a beleza e a diversidade de Moçambique.
-  </p>
-</footer>
+    <section class="quote-band"><div class="shell quote-inner"><span class="quote-mark" aria-hidden="true">“</span><blockquote data-pt="O melhor de viajar é aquilo que não estava no roteiro." data-en="The best part of travelling is what was never on the itinerary.">O melhor de viajar é aquilo que não estava no roteiro.</blockquote><a class="button button-outline" href="cultura.html"><span data-pt="Conheça a cultura" data-en="Discover the culture">Conheça a cultura</span><span aria-hidden="true">↗</span></a></div></section>
 
-  <script>
-    const languageButton = document.getElementById("languageButton");
-    let currentLanguage = "pt";
-
-    function setLanguage(language) {
-      currentLanguage = language;
-      document.documentElement.lang = language;
-
-      document.querySelectorAll("[data-pt][data-en]").forEach((element) => {
-        element.textContent = element.dataset[language];
-      });
-
-      document.querySelectorAll("[data-alt-pt][data-alt-en]").forEach((element) => {
-        element.alt = element.dataset[`alt${language === "pt" ? "Pt" : "En"}`];
-      });
-
-      if (language === "pt") {
-        languageButton.textContent = "EN";
-        languageButton.setAttribute("aria-label", "Change language to English");
-      } else {
-        languageButton.textContent = "PT";
-        languageButton.setAttribute("aria-label", "Mudar idioma para português");
-      }
-    }
-
-    languageButton.addEventListener("click", () => {
-      setLanguage(currentLanguage === "pt" ? "en" : "pt");
-    });
-  </script>
+    <section class="home-plan shell section-pad"><div class="plan-art"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1100&q=80" alt="Mapa e elementos de viagem" loading="lazy"><span class="art-stamp" data-pt="A sua próxima história" data-en="Your next story">A sua próxima história</span></div><div class="plan-copy"><p class="eyebrow" data-pt="Comece por aqui" data-en="Start here">Comece por aqui</p><h2 data-pt="A aventura começa com um plano simples." data-en="The adventure starts with a simple plan.">A aventura começa com um plano simples.</h2><p data-pt="Encontre dicas úteis para escolher a época, preparar o percurso e viajar com respeito pelas comunidades e pela natureza." data-en="Find useful tips to choose a season, plan your route and travel with respect for communities and nature.">Encontre dicas úteis para escolher a época, preparar o percurso e viajar com respeito pelas comunidades e pela natureza.</p><a class="button button-dark" href="contacto.html"><span data-pt="Prepare a sua viagem" data-en="Plan your trip">Prepare a sua viagem</span><span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-main"><a class="brand brand-footer" href="index.html"><span class="brand-mark">V</span><span>visit<span class="brand-accent">moz</span></span></a><p data-pt="Descubra Moçambique com curiosidade, respeito e tempo para sentir." data-en="Discover Mozambique with curiosity, respect and time to feel it.">Descubra Moçambique com curiosidade, respeito e tempo para sentir.</p><div class="footer-nav"><a href="destinos.html" data-pt="Destinos" data-en="Destinations">Destinos</a><a href="cultura.html" data-pt="Cultura" data-en="Culture">Cultura</a><a href="experiencias.html" data-pt="Experiências" data-en="Experiences">Experiências</a><a href="contacto.html" data-pt="Contacto" data-en="Contact">Contacto</a></div></div><div class="shell footer-bottom"><span>© <span data-year></span> VisitMoz</span><span data-pt="Informação turística independente. Confirme dados práticos antes de viajar." data-en="Independent travel information. Verify practical details before travelling.">Informação turística independente. Confirme dados práticos antes de viajar.</span></div></footer>
 </body>
 </html>
